@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elloragrottorna - Presentation</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f59e0b'%3E%E2%9C%88%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=transition4" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="map-box">
+      <div id="world">
+        <img
+          id="cliff"
+          src="assets/Ellora%20Caves%20-%203.jpg"
+          alt="Elloragrottorna panorama"
+        /><button
+          class="map-pin"
+          id="pin-3"
+          style="left: 91.6%; top: 36.5%"
+          onclick="go(4)"
+        >
+          1. Grotta 1-12</button
+        ><button
+          class="map-pin"
+          id="pin-4"
+          style="left: 75%; top: 37.5%"
+          onclick="go(5)"
+        >
+          2. Grotta 16</button
+        ><button
+          class="map-pin"
+          id="pin-5"
+          style="left: 5.5%; top: 83.2%"
+          onclick="go(6)"
+        >
+          3. Grotta 30-34
+        </button>
+        <!-- Tracks the explorer's position in panorama coordinates -->
+        <div id="char-anchor" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="vignette"></div>
+    <div id="conclusion-bg" aria-hidden="true"></div>
+    <div id="three-stage" aria-hidden="true"></div>
+    <div id="map-credit">Google Earth · Image © 2026 Airbus</div>
+
+    <!-- 1. Titel -->
+    <section class="screen center active" data-title="Titel">
+      <div class="hero-box">
+        <span class="kicker">Historisk plats</span>
+        <h1>Elloragrottorna</h1>
+        <p class="subtitle">
+          Ett berg i Indien, över 1 000 år gammalt - uthugget för hand av tre
+          religioner.
+        </p>
+        <button class="cta" onclick="go(1)">
+          ✈ Ska vi ta en resa till en ny plats?
+        </button>
+        <span class="hint">Använd ← → eller mellanslag för att gå vidare</span>
+      </div>
+    </section>
+
+    <!-- 2. Vår guide -->
+    <section class="screen intro-screen" data-title="Vår guide">
+      <div class="hero-box intro-box">
+        <span class="kicker"></span>
+        <h2></h2>
+        <p class="subtitle"></p>
+        <button class="cta" onclick="go(2)"></button>
+      </div>
+    </section>
+
+    <!-- 3. Flygresa -->
+    <section class="screen center" data-title="Flygresa">
+      <div class="video-shell">
+        <video
+          id="flight-vid"
+          src="assets/flight.mp4"
+          controls
+          muted
+          autoplay
+          playsinline
+          preload="auto"
+        ></video>
+        <div class="video-caption">Video: Flygresa till Ellora</div>
+      </div>
+    </section>
+
+    <!-- 4. Översikt -->
+    <section class="screen" data-title="Översikt">
+      <div class="pano-banner">
+        <span class="banner-kicker">Översikt</span>
+        <p class="banner-text">
+          <strong>Elloragrottorna (Maharashtra, Indien)</strong> • 34 grottor
+          uthuggna ur en 2 km bergvägg (År 600-1000)
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Buddhism -->
+    <section class="screen" data-title="Buddhism">
+      <div class="story-card">
+        <div class="text-panel">
+          <span class="tag">År 600-800 • Grotta 1-12</span>
+          <h2>Buddhism (Grotta 10)</h2>
+          <ul>
+            <li>
+              De <strong>äldsta</strong> grottorna i södra delen av berget
+            </li>
+            <li>Kloster och bönesalar för buddhistiska munkar</li>
+            <li>Stora Buddhastatyer uthuggna ur stenen</li>
+          </ul>
+        </div>
+        <div class="media-panel">
+          <div
+            class="media-box photo"
+            data-gallery="buddhism"
+            data-index="0"
+            onclick="openGallery('buddhism', 0)"
+          >
+            <img src="assets/buddha1.jpg" alt="Grotta 10" loading="lazy" />
+            <span class="media-label">Bild 1: Grotta 10</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="buddhism"
+            data-index="1"
+            onclick="openGallery('buddhism', 1)"
+          >
+            <img src="assets/buddha2.jpg" alt="Buddhastaty" loading="lazy" />
+            <span class="media-label">Bild 2: Buddhastaty</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="buddhism"
+            data-index="2"
+            onclick="openGallery('buddhism', 2)"
+          >
+            <img
+              src="assets/buddha3.jpg"
+              alt="Taket i grotta 10"
+              loading="lazy"
+            />
+            <span class="media-label">Bild 3: Taket i grotta 10</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="buddhism"
+            data-index="3"
+            onclick="openGallery('buddhism', 3)"
+          >
+            <img src="assets/buddha4.jpg" alt="Reliefer i grotta 12" loading="lazy" />
+            <span class="media-label">Bild 4: Reliefer i grotta 12</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Hinduism -->
+    <section class="screen" data-title="Hinduism">
+      <div class="story-card layout-top-bottom">
+        <div class="text-panel">
+          <span class="tag">År 600-900 • Grotta 16</span>
+          <h2>Hinduism &amp; Kailasatemplet</h2>
+          <ul>
+            <li>
+              Hugget <strong>uppifrån och ner</strong> ur ett enda klippblock
+            </li>
+            <li>
+              <strong>150 000-200 000 ton</strong> sten togs bort med hammare
+              och mejsel
+            </li>
+          </ul>
+        </div>
+        <div class="media-panel">
+          <div
+            class="media-box photo"
+            data-gallery="hinduism"
+            data-index="0"
+            onclick="openGallery('hinduism', 0)"
+          >
+            <img
+              src="assets/kailasa1.jpg"
+              alt="Kailasatemplet"
+              loading="lazy"
+            />
+            <span class="media-label">Bild: Kailasatemplet</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div class="media-box video-box">
+            <video
+              id="kailasa-video"
+              src="assets/kailasa.mp4"
+              controls
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <span class="media-label">Video: Kailasatemplet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Jainism -->
+    <section class="screen" data-title="Jainism">
+      <div class="story-card layout-right-text">
+        <div class="text-panel">
+          <span class="tag">År 800-1000 • Grotta 30-34</span>
+          <h2>Jainism (Norra delen)</h2>
+          <ul>
+            <li>De <strong>yngsta</strong> grottorna i norra delen</li>
+            <li>Kända för mycket <strong>detaljerade skulpturer</strong></li>
+            <li>Arbetade sida vid sida utan att förstöra äldre tempel</li>
+          </ul>
+        </div>
+        <div class="media-panel">
+          <div
+            class="media-box photo"
+            data-gallery="jainism"
+            data-index="0"
+            onclick="openGallery('jainism', 0)"
+          >
+            <img src="assets/jain1.jpg" alt="Grotta 32" loading="lazy" />
+            <span class="media-label">Bild 1: Grotta 32</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="jainism"
+            data-index="1"
+            onclick="openGallery('jainism', 1)"
+          >
+            <img src="assets/jain2.jpg" alt="Mahavirastaty" loading="lazy" />
+            <span class="media-label">Bild 2: Mahavirastaty</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="jainism"
+            data-index="2"
+            onclick="openGallery('jainism', 2)"
+          >
+            <img src="assets/jain3.jpg" alt="Takmålningar" loading="lazy" />
+            <span class="media-label">Bild 3: Takmålningar</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div
+            class="media-box photo"
+            data-gallery="jainism"
+            data-index="3"
+            onclick="openGallery('jainism', 3)"
+          >
+            <img src="assets/jain4.jpg" alt="Elefantskulptur" loading="lazy" />
+            <span class="media-label">Bild 4: Elefantskulptur</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Slutsats -->
+    <section class="screen conclusion" data-title="Slutsats">
+      <div class="conclusion-card">
+        <span class="kicker">Slutsats</span>
+        <h2>Tre religioner, ett berg</h2>
+        <ul class="points">
+          <li>
+            <strong>Buddhism</strong> - de äldsta grottorna, kloster och
+            Buddhastatyer (År 600-800)
+          </li>
+          <li>
+            <strong>Hinduism</strong> - Kailasatemplet hugget ur ett enda
+            klippblock (År 600-900)
+          </li>
+          <li>
+            <strong>Jainism</strong> - detaljerade skulpturer i norra delen (År
+            800-1000)
+          </li>
+        </ul>
+        <p class="conclusion-line">
+          Tillsammans visar de
+          <strong>religiös tolerans och fredlig samexistens</strong> -
+          UNESCO-världsarv sedan 1983.
+        </p>
+        <div class="src">
+          Källor:
+          <a
+            href="https://whc.unesco.org/en/list/243/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >UNESCO World Heritage</a
+          >
+          •
+          <a
+            href="https://www.britannica.com/place/Ellora-Caves"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Britannica</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <nav id="nav">
+      <button class="nbtn" id="prev" onclick="go(cur - 1)">← Föregående</button>
+      <span id="status">1 / 8 • Titel</span>
+      <button class="nbtn" id="next" onclick="go(cur + 1)">Nästa →</button>
+      <a class="credits-link" href="image-credits.html" target="_blank" rel="noopener noreferrer">Bildkällor</a>
+      <div id="slide-bar"><div id="slide-fill"></div></div>
+    </nav>
+
+    <!-- Full-screen photo slideshow -->
+    <div id="modal" onclick="if (event.target === this) closeGallery();">
+      <button id="mclose" onclick="closeGallery()" aria-label="Stäng">×</button>
+      <div id="mbody">
+        <button
+          class="gallery-nav"
+          id="gprev"
+          onclick="stepGallery(-1)"
+          aria-label="Föregående bild"
+        >
+          ‹
+        </button>
+        <figure>
+          <img id="gallery-img" alt="" />
+          <figcaption id="gcap"></figcaption>
+        </figure>
+        <button
+          class="gallery-nav"
+          id="gnext"
+          onclick="stepGallery(1)"
+          aria-label="Nästa bild"
+        >
+          ›
+        </button>
+      </div>
+      <div id="gallery-tools">
+        <button class="gallery-tool" id="gauto" onclick="toggleGalleryAuto()">
+          ⏸ Auto
+        </button>
+        <span id="gcounter">1 / 1</span>
+        <a class="credits-link" href="image-credits.html" target="_blank" rel="noopener noreferrer">Bildkällor</a>
+        <span class="gallery-hint"
+          >← → för bild • Escape eller klicka utanför för att stänga</span
+        >
+      </div>
+    </div>
+    <script type="module" src="script.js?v=overview5"></script>
+  </body>
+</html>

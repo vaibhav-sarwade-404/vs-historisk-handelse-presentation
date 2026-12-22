@@ -1,0 +1,113 @@
+{
+  "documentTitle": "Elloragrottorna - Presentation",
+  "panoramaAlt": "Elloragrottorna panorama",
+  "pins": ["1. Grotta 1-12", "2. Grotta 16", "3. Grotta 30-34"],
+  "navigation": {
+    "previous": "← Föregående",
+    "next": "Nästa →"
+  },
+  "gallery": {
+    "close": "Stäng",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
+    "pause": "⏸ Auto",
+    "play": "▶ Auto",
+    "hint": ""
+  },
+  "slides": {
+    "title": {
+      "label": "Titel",
+      "kicker": "Historisk plats",
+      "heading": "Elloragrottorna",
+      "subtitle": "Ett berg i Indien, över 1 000 år gammalt - uthugget för hand av tre religioner.",
+      "button": "✈ Ska vi ta en resa till en ny plats?",
+      "hint": ""
+    },
+    "intro": {
+      "label": "Vår guide",
+      "kicker": "Vår guide",
+      "heading": "Hej, följ med mig!",
+      "subtitle": "Jag visar dig Elloragrottorna och berättar om människorna som skapade dem.",
+      "button": "✈ Nu reser vi!"
+    },
+    "flight": {
+      "label": "Flygresa",
+      "caption": "Video: Flygresa till Ellora"
+    },
+    "overview": {
+      "label": "Översikt",
+      "kicker": "Översikt",
+      "text": "**Elloragrottorna (Maharashtra, Indien)** • 34 grottor uthuggna ur en 2 km bergvägg (År 600-1000)"
+    },
+    "buddhism": {
+      "label": "Buddhism",
+      "tag": "År 600-800 • Grotta 1-12",
+      "heading": "Buddhism (Grotta 10)",
+      "points": [
+        "De **äldsta** grottorna i södra delen av berget",
+        "Kloster och bönesalar för buddhistiska munkar",
+        "Stora Buddhastatyer uthuggna ur stenen"
+      ],
+      "photos": [
+        { "caption": "Bild 1: Grotta 10", "alt": "Grotta 10" },
+        { "caption": "Bild 2: Buddhastaty", "alt": "Buddhastaty" },
+        { "caption": "Bild 3: Taket i grotta 10", "alt": "Taket i grotta 10" },
+        {
+          "caption": "Bild 4: Reliefer i grotta 12",
+          "alt": "Reliefer i grotta 12"
+        }
+      ]
+    },
+    "hinduism": {
+      "label": "Hinduism",
+      "tag": "År 600-900 • Grotta 16",
+      "heading": "Hinduism & Kailasatemplet",
+      "points": [
+        "Hugget **uppifrån och ner** ur ett enda klippblock",
+        "**150 000-200 000 ton** sten togs bort med hammare och mejsel"
+      ],
+      "photos": [
+        { "caption": "Bild: Kailasatemplet", "alt": "Kailasatemplet" }
+      ],
+      "videoCaption": "Video: Kailasatemplet"
+    },
+    "jainism": {
+      "label": "Jainism",
+      "tag": "År 800-1000 • Grotta 30-34",
+      "heading": "Jainism (Norra delen)",
+      "points": [
+        "De **yngsta** grottorna i norra delen",
+        "Kända för mycket **detaljerade skulpturer**",
+        "Arbetade sida vid sida utan att förstöra äldre tempel"
+      ],
+      "photos": [
+        { "caption": "Bild 1: Grotta 32", "alt": "Grotta 32" },
+        { "caption": "Bild 2: Mahavirastaty", "alt": "Mahavirastaty" },
+        { "caption": "Bild 3: Takmålningar", "alt": "Takmålningar" },
+        { "caption": "Bild 4: Elefantskulptur", "alt": "Elefantskulptur" }
+      ]
+    },
+    "conclusion": {
+      "label": "Slutsats",
+      "kicker": "Slutsats",
+      "heading": "Tre religioner, ett berg",
+      "points": [
+        "**Buddhism** - de äldsta grottorna, kloster och Buddhastatyer (År 600-800)",
+        "**Hinduism** - Kailasatemplet hugget ur ett enda klippblock (År 600-900)",
+        "**Jainism** - detaljerade skulpturer i norra delen (År 800-1000)"
+      ],
+      "line": "Tillsammans visar de **religiös tolerans och fredlig samexistens** - UNESCO-världsarv sedan 1983.",
+      "sourcesLabel": "Källor:",
+      "sources": [
+        {
+          "label": "UNESCO World Heritage",
+          "url": "https://whc.unesco.org/en/list/243/"
+        },
+        {
+          "label": "Britannica",
+          "url": "https://www.britannica.com/place/Ellora-Caves"
+        }
+      ]
+    }
+  }
+}
